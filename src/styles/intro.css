@@ -1,0 +1,181 @@
+.arcade {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--machine-edge), var(--machine) 50%, var(--machine-edge));
+}
+
+.arcade__top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 6vw, 80px);
+  padding: 12px 20px;
+  border-bottom: 2px solid var(--machine-line);
+}
+
+.arcade__top h1 {
+  font-family: var(--font-title);
+  font-size: clamp(0.9rem, 4vw, 1.3rem);
+  font-weight: 900;
+  letter-spacing: clamp(5px, 2vw, 14px);
+  color: var(--cyan);
+  text-shadow: var(--glow) var(--cyan);
+}
+
+.arcade__lamp {
+  width: clamp(22px, 4vw, 36px);
+  aspect-ratio: 1;
+  border: 2px solid #555;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ccc, #444);
+}
+
+.arcade__screen {
+  display: flex;
+  min-height: 0;
+  padding: 16px clamp(16px, 5vw, 80px);
+}
+
+/* La pantalla es un tubo CRT: se queda oscura en los dos temas */
+.crt {
+  --crt-cyan: #00fff5;
+  --crt-mag: #ff2fb8;
+  --crt-yel: #ffe600;
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.5vh, 22px);
+  overflow: hidden;
+  border: 4px solid var(--machine-line);
+  border-radius: 10px;
+  background: #000308;
+  box-shadow: 0 0 40px var(--machine-line);
+}
+
+.crt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 50%, rgb(0 0 0 / 0.7) 100%),
+    repeating-linear-gradient(0deg, transparent 0 2px, rgb(0 255 245 / 0.04) 2px 4px);
+  pointer-events: none;
+}
+
+.crt__stars i {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.crt__label {
+  position: relative;
+  font-family: var(--font-pixel);
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
+  letter-spacing: 4px;
+  color: var(--crt-mag);
+}
+
+.crt__face {
+  position: relative;
+  width: clamp(210px, 38vh, 340px);
+  filter: brightness(0.88) contrast(1.12) sepia(0.08) hue-rotate(155deg) saturate(1.7);
+  mix-blend-mode: screen;
+  animation: float 3s ease-in-out infinite;
+}
+
+.crt__start {
+  position: relative;
+  font-family: var(--font-pixel);
+  font-size: clamp(2rem, 9vw, 3rem);
+  letter-spacing: 5px;
+  line-height: 1;
+  color: var(--crt-cyan);
+  text-shadow: 0 0 14px var(--crt-cyan);
+  animation: blink 1.2s step-end infinite;
+}
+
+.crt__coin {
+  position: relative;
+  font-size: clamp(0.6rem, 2.4vw, 0.8rem);
+  color: var(--crt-yel);
+  opacity: 0.7;
+}
+
+.crt--starting {
+  animation: crt-flash 0.6s ease forwards;
+}
+
+.arcade__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 14px 20px 20px;
+  border-top: 2px solid var(--machine-line);
+}
+
+.joystick {
+  position: relative;
+  width: clamp(44px, 8vw, 66px);
+  aspect-ratio: 1;
+  margin-top: 22px;
+  border: 2px solid var(--mag);
+  border-radius: 50%;
+  background: var(--machine-edge);
+}
+
+.joystick::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 80%;
+  width: 34%;
+  height: 34px;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(#cc00aa, #660055);
+  transform: translateX(-50%);
+}
+
+.arcade__buttons {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 10px;
+}
+
+.arcade__btn {
+  width: clamp(22px, 5vw, 32px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--btn);
+  box-shadow: 0 0 10px var(--btn);
+}
+
+.arcade__btn--red { --btn: #e0104f; }
+.arcade__btn--cyan { --btn: #00b4d0; }
+.arcade__btn--yellow { --btn: #dcb400; }
+.arcade__btn--purple { --btn: #6a1be0; }
+
+@keyframes twinkle {
+  50% { opacity: 0.2; }
+}
+
+@keyframes float {
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes blink {
+  60% { opacity: 0; }
+}
+
+@keyframes crt-flash {
+  10%, 55% { opacity: 0.1; }
+  30%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
