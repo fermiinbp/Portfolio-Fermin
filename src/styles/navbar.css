@@ -1,0 +1,137 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  height: var(--nav-height);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.navbar__burger {
+  display: grid;
+  gap: 5px;
+  padding: 12px 8px;
+  border: 0;
+  background: none;
+}
+
+.navbar__burger span {
+  width: 22px;
+  height: 2px;
+  background: var(--cyan);
+}
+
+.navbar__links {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  padding: 8px 20px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar__links--open {
+  display: flex;
+}
+
+.navbar__links a {
+  padding: 12px 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.navbar__links a:hover,
+.navbar__links a[aria-current] {
+  color: var(--cyan);
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar__btn {
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  height: 36px;
+  border: 1px solid var(--cyan);
+  background: transparent;
+  color: var(--cyan);
+  font-size: 0.8rem;
+}
+
+.navbar__btn:hover {
+  background: var(--cyan);
+  color: var(--on-accent);
+}
+
+.navbar__logo {
+  margin-left: 6px;
+  text-align: right;
+  text-decoration: none;
+  line-height: 1.2;
+  transform: skewX(-8deg);
+}
+
+.navbar__logo span {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--cyan);
+  text-shadow: var(--glow) var(--cyan);
+}
+
+.navbar__logo small {
+  font-size: 0.68rem;
+  letter-spacing: 1px;
+  color: var(--mag);
+}
+
+.navbar__progress {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, var(--cyan), var(--mag));
+  transform-origin: left;
+}
+
+@media (min-width: 769px) {
+  .navbar__inner {
+    padding: 0 36px;
+  }
+
+  .navbar__burger {
+    display: none;
+  }
+
+  .navbar__links {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    gap: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}

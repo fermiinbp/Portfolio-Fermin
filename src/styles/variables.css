@@ -1,0 +1,64 @@
+/* Todos los colores salen de aquí: para cambiar un tema solo se toca este archivo */
+:root {
+  --font-title: 'Orbitron', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-pixel: 'VT323', monospace;
+  --nav-height: 56px;
+}
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --cyan: #00fff5;
+  --mag: #ff2fb8;
+  --yel: #ffe600;
+  --purple: #7b00ff;
+
+  --bg: #03020a;
+  --bg-alt: #0a0418;
+  --surface: #08041a;
+  --surface-2: #0b0528;
+  --nav-bg: rgb(3 2 10 / 0.92);
+  --text: #e8e8ff;
+  --text-muted: #a9a9d6;
+  --on-accent: #05030f;
+  --border: rgb(0 255 245 / 0.18);
+  --field-border: #6a6a9c;
+  --grid-line: rgb(0 255 245 / 0.03);
+  --track: rgb(255 255 255 / 0.07);
+  --error: #ff8a9c;
+  --glow: 0 0 14px;
+  --shadow: 0 0 30px rgb(0 255 245 / 0.12);
+
+  --machine: #0d001e;
+  --machine-edge: #050010;
+  --machine-line: rgb(0 255 245 / 0.4);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --cyan: #006b75;
+  --mag: #b3006f;
+  --yel: #7a5500;
+  --purple: #5a00c2;
+
+  --bg: #f5f2ff;
+  --bg-alt: #ebe5fc;
+  --surface: #ffffff;
+  --surface-2: #e2daf8;
+  --nav-bg: rgb(245 242 255 / 0.94);
+  --text: #1a1238;
+  --text-muted: #4d4670;
+  --on-accent: #ffffff;
+  --border: rgb(90 0 194 / 0.22);
+  --field-border: #7d74a6;
+  --grid-line: rgb(90 0 194 / 0.05);
+  --track: rgb(26 18 56 / 0.12);
+  --error: #b00030;
+  --glow: 0 0 0;
+  --shadow: 0 10px 28px rgb(60 20 120 / 0.16);
+
+  --machine: #d9cdf7;
+  --machine-edge: #c5b5ef;
+  --machine-line: rgb(90 0 194 / 0.4);
+}
